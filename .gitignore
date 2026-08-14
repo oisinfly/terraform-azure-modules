@@ -1,0 +1,19 @@
+# Terraform local state and runtime folders
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Variable files containing potential secrets
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# IDE / OS junk
+.DS_Store
+Thumbs.db
+.vscode/

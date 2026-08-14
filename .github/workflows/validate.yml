@@ -1,0 +1,34 @@
+name: "Terraform Module Validation"
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validate:
+    name: "Lint & Validate"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "latest"
+
+      - name: Check Formatting
+        run: terraform fmt -check -recursive
+
+      - name: Validate Each Module
+        run: |
+          for dir in modules/*/; do
+            if [ -d "$dir" ]; then
+              echo "Validating module: $dir"
+              terraform -chdir="$dir" init -backend=false
+              terraform -chdir="$dir" validate
+            fi
+          done
